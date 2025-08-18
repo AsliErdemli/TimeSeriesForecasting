@@ -96,7 +96,7 @@ fig
 #%% Cross validation
 
 cv_df = fcst.cross_validation(Y_train_df, n_windows=2)
-cv_df.head()# %%
+cv_df.head()
 
 #%% Evaluate the model
 evaluation_df = evaluate(cv_df.drop(columns='cutoff'), metrics=[mse, mae, rmse])
