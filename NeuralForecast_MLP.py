@@ -11,6 +11,20 @@ Helpful sources:
 ***
 Environment management: 
 The environment is managed via conda, the env the owner uses is called "forecasting_env". 
+***
+
+Description:
+This script demonstrates how to use the MLP (Multi-Layer Perceptron) model from the NeuralForecast library to forecast time series data.
+It includes loading a dataset, preparing training and testing sets, fitting the model, generating predictions,
+and evaluating the model's performance using cross-validation and various metrics.
+It also includes plotting the results for visualization.
+
+It is assumed that the dataset is in CSV format and contains columns for date, value, and unique identifier.
+The script uses the AirPassengers dataset as an example, which contains monthly totals of international airline passengers from 1949 to 1960.
+
+Technical details:
+- No exogenous variables are used.
+- Only MLP. 
 '''
 
 #%% Import libraries
