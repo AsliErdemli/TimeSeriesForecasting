@@ -20,6 +20,8 @@ from neuralforecast.models import MLP
 from neuralforecast import NeuralForecast
 import matplotlib.pyplot as plt
 from utilsforecast.plotting import plot_series
+from utilsforecast.evaluation import evaluate
+from utilsforecast.losses import mse, mae, rmse
 
 print("NeuralForecast version:", neuralforecast.__version__)
 
@@ -27,7 +29,7 @@ print("NeuralForecast version:", neuralforecast.__version__)
 AirPassengersPanel= pd.read_csv('data/AirPassengers.csv', parse_dates=['ds'], date_format="%Y-%m-%d")
 AirPassengersPanel.dtypes
 # Add required column
-Y_train_df['unique_id'] = 'series_1'   
+AirPassengersPanel['unique_id'] = 'series_1'   
 
 '''The dataset should have the following columns:
 - ds: datetime column with the date of the observation. The ds (datestamp or int) column should be either an integer indexing time or a datestampe ideally like YYYY-MM-DD for a date or YYYY-MM-DD HH:MM:SS for a timestamp.
@@ -72,3 +74,13 @@ fig.suptitle("Number of passengers for different airlines")
 fig.supylabel("Passengers")
 fig.supxlabel("Month [1M]")
 fig
+
+#%% Cross validation
+
+cv_df = fcst.cross_validation(Y_train_df, n_windows=2)
+cv_df.head()# %%
+
+#%% Evaluate the model
+evaluation_df = evaluate(cv_df.drop(columns='cutoff'), metrics=[mse, mae, rmse])
+evaluation_df['best_model'] = evaluation_df.drop(columns=['metric', 'unique_id']).idxmin(axis=1)
+evaluation_df.head()
